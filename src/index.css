@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', 'Noto Sans Arabic', ui-sans-serif, system-ui;
+  --color-primary: #2563eb;
+  --color-tech-purple: #8b5cf6;
+  --color-tech-blue: #3b82f6;
+  --color-cyber-green: #10b981;
+  --color-dark-bg: #0F172A;
+  --color-card-bg: #1E293B;
+}
+
+@layer base {
+  html {
+    direction: rtl;
+    scroll-behavior: smooth;
+    @apply bg-dark-bg;
+  }
+  body {
+    @apply bg-dark-bg text-white overflow-x-hidden antialiased;
+  }
+}
+
+.glass-morphism {
+  @apply bg-dark-bg/60 backdrop-blur-xl border border-white/10;
+}
+
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400;
+}
+
+.nav-link {
+  @apply relative cursor-pointer font-medium text-gray-400 transition-colors hover:text-white text-sm;
+}
+
+.nav-link::after {
+  content: '';
+  @apply absolute -bottom-1 left-0 h-0.5 w-0 bg-blue-500 transition-all duration-300;
+}
+
+.nav-link:hover::after {
+  @apply w-full;
+}
+
+.card-sleek {
+  @apply bg-card-bg border border-white/10 rounded-3xl transition-all duration-300;
+}
+
